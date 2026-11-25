@@ -125,6 +125,7 @@ neops-web-client:
     # Answers only once `neops-storage.enabled` is true; nothing serves this host before then.
     FRONTEND_FILEAPI_ENDPOINT: http://storage.neops.local/
     FRONTEND_WORKFLOW_MANAGER_URL: http://workflows.neops.local
+    FRONTEND_WORKFLOW_ENGINE_URL: http://engine.neops.local
     FRONTEND_DEVMODE: "true"
   ingress:
     <<: *nginxIngress
