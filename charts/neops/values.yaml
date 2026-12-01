@@ -147,6 +147,7 @@ neops-web-client:
     FRONTEND_GRAPHQL_ENDPOINT: ""
     FRONTEND_FILEAPI_ENDPOINT: ""
     FRONTEND_WORKFLOW_MANAGER_URL: ""
+    FRONTEND_WORKFLOW_ENGINE_URL: ""
     FRONTEND_DEVMODE: "false"
 
 neops-secure-gateway:

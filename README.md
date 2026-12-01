@@ -47,6 +47,29 @@ JWT keypair into the gitignored `jwt/`, hands both PEMs to core with `--set-file
 public one to the engine, which verifies core's tokens with it; a real environment supplies
 its own PEMs the same way.
 
+## The engine address and CORS
+
+`neops-web-client.env.FRONTEND_WORKFLOW_ENGINE_URL` is the browser-facing URL of the engine,
+which the web client's own Workflow Manager route calls. It is empty in `values.yaml`; set it per
+environment. The web client accepts an absolute `http` or `https` URL, or a path on its own
+origin such as `/engine` when a proxy serves the engine there. `FRONTEND_WORKFLOW_MANAGER_URL`
+keeps the monitor reachable next to it.
+
+`neops-workflow-engine.env.NEOPS_CORS_ORIGINS` is not defaulted in `values.yaml`, and without it
+the engine serves same-origin only. When the engine has its own hostname, production values must
+list the web client's origin, and keep the monitor's origin in the list while the monitor is in
+use. An engine served under a path of the web client's origin needs no entry. The kind values
+list both origins:
+
+```yaml
+neops-workflow-engine:
+  env:
+    NEOPS_CORS_ORIGINS: https://neops.example.com,https://workflows.neops.example.com
+neops-web-client:
+  env:
+    FRONTEND_WORKFLOW_ENGINE_URL: https://engine.neops.example.com
+```
+
 ## The superuser's role
 
 With `neops-core.superuser.enabled` (on in `values-kind.yaml`), core's migrate hook creates

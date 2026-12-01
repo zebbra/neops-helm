@@ -65,6 +65,7 @@ neops-web-client:
     FRONTEND_GRAPHQL_ENDPOINT: ${KIND_SCHEME}://cms.${KIND_DOMAIN}/graphql
     FRONTEND_FILEAPI_ENDPOINT: ${KIND_SCHEME}://storage.${KIND_DOMAIN}/
     FRONTEND_WORKFLOW_MANAGER_URL: ${KIND_SCHEME}://workflows.${KIND_DOMAIN}
+    FRONTEND_WORKFLOW_ENGINE_URL: ${KIND_SCHEME}://engine.${KIND_DOMAIN}
   ingress:
     hosts:
       - host: ${KIND_DOMAIN}
