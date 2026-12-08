@@ -53,7 +53,8 @@ its own PEMs the same way.
 which the web client's own Workflow Manager route calls. It is empty in `values.yaml`; set it per
 environment. The web client accepts an absolute `http` or `https` URL, or a path on its own
 origin such as `/engine` when a proxy serves the engine there. `FRONTEND_WORKFLOW_MANAGER_URL`
-keeps the monitor reachable next to it.
+is read only by web client images without the Workflow Manager. With an image that has it, a
+monitor on its own hostname receives no session from the web client.
 
 `neops-workflow-engine.env.NEOPS_CORS_ORIGINS` is not defaulted in `values.yaml`, and without it
 the engine serves same-origin only. When the engine has its own hostname, production values must
