@@ -60,7 +60,7 @@ monitor on its own hostname receives no session from the web client.
 the engine serves same-origin only. When the engine has its own hostname, production values must
 list the web client's origin, and keep the monitor's origin in the list while the monitor is in
 use. An engine served under a path of the web client's origin needs no entry. The kind values
-list both origins:
+list both origins. Production values for an engine on its own hostname:
 
 ```yaml
 neops-workflow-engine:
